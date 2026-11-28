@@ -18,6 +18,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 @Table(name = "pedidos", indexes = @Index(name = "idx_pedidos_cliente", columnList = "cliente_id"))
@@ -66,6 +67,14 @@ public class Pedido {
         ItemPedido item = new ItemPedido(this, produtoId, quantidade, precoUnitario);
         itens.add(item);
         total = total.add(item.getSubtotal());
+    }
+
+    /**
+     * Altera o status do pedido. As regras de transição ficam nas classes PedidoState;
+     * este método apenas aplica o novo status escolhido por elas.
+     */
+    public void alterarStatus(StatusPedido novoStatus) {
+        this.status = Objects.requireNonNull(novoStatus, "novoStatus");
     }
 
     public Long getId() {
