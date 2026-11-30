@@ -73,7 +73,7 @@ Content-Type: application/json
 
 ## Postman
 
-A coleção ficará em `postman/BurgerExpress.postman_collection.json` (consolidada pela Pessoa 6), com a
+A coleção ficará em `postman/BurgerExpress.postman_collection.json`, com a
 variável `baseUrl = http://localhost:8080/api/v1`.
 
 ## Limitações conhecidas
